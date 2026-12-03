@@ -21,3 +21,7 @@ https://campuseats-2410350.web.app
 
 ## Group number 06
 1. Nera Sofiya (2410350)
+  Shop : 2410350-shawarma-house
+  Feature : Search menu by name
+  Folder : MenuSearch.jsx
+2. 
