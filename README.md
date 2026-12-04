@@ -3,8 +3,9 @@
 | Name | Shop | Feature | Branch | Folder |
 | :--- | :--- | :---: | :--- | :--- |
 | Nera Sofiya | 2410350-shawarma-house | Allergen and Halal Info | shop-2410350, feature-allergen-halal | src/features/allergen-halal |
+| Nur Aisyah Munirah | 2410656-Aisyah's-Kitchen | Ratings and Reviews | shop-2410656, feature-ratings-reviews | src/features/ratings-reviews |
 | | |  |  | |
-| | |  |  | |
+
 
 
 # React + Vite
