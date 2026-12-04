@@ -1,3 +1,12 @@
+## Group number 06
+
+| Name | Shop | Feature | Branch | Folder |
+| :--- | :--- | :---: | :--- | :--- |
+| Nera Sofiya | 2410350-shawarma-house | Allergen and Halal Info | shop-2410350, feature-allergen-halal | src/features/allergen-halal |
+| | |  |  | |
+| | |  |  | |
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
@@ -19,9 +28,3 @@ If you are developing a production application, we recommend using TypeScript wi
 ## Live URL
 https://campuseats-2410350.web.app
 
-## Group number 06
-1. Nera Sofiya (2410350)
-  Shop : 2410350-shawarma-house
-  Feature : Search menu by name
-  Folder : MenuSearch.jsx
-2. 
