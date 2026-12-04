@@ -232,5 +232,68 @@
         "keywords": ["mango", "smoothie"]
       }
     ]
+  },
+  {
+    "id": "2413546-Universal-Coffee",
+    "name": "Universal Coffee",
+    "location": "Mahallah Asma, Block A",
+    "openHours": "10:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2413546-uc-1",
+        "name": "Caffe Latte",
+        "description": "Smooth espresso blended with steamed milk and a light layer of microfoam",
+        "price": 7.0,
+        "category": "Coffee",
+        "available": true,
+        "keywords": ["caffe", "latte", "coffee"]
+      },
+      {
+        "id": "2413546-uc-2",
+        "name": "Caramel Macchiato",
+        "description": "Fresh espresso poured over vanilla-flavoured milk and finished with caramel drizzle",
+        "price": 8.5,
+        "category": "Coffee",
+        "available": true,
+        "keywords": ["caramel", "macchiato", "coffee"]
+      },
+      {
+        "id": "2413546-uc-3",
+        "name": "Americano",
+        "description": "Bold espresso shots diluted with hot water",
+        "price": 5.5,
+        "category": "Coffee",
+        "available": true,
+        "keywords": ["americano", "coffee"]
+      },
+      {
+        "id": "2413546-uc-4",
+        "name": "Matcha Latte",
+        "description": "Premium Japanese green tea powder whisked with sweetened milk",
+        "price": 8.0,
+        "category": "Non-Coffee",
+        "available": true,
+        "keywords": ["matcha", "latte"]
+      },
+      {
+        "id": "2413546-uc-5",
+        "name": "Chocolate Hazelnut",
+        "description": "Rich chocolate drink infused with sweet, nutty hazelnut syrup",
+        "price": 8.0,
+        "category": "Non-Coffee",
+        "available": true,
+        "keywords": ["chocolate", "hazelnut"]
+      },
+      {
+        "id": "2413546-uc-6",
+        "name": "Peach Lemon Tea",
+        "description": "Refreshing iced tea infused with sweet peach puree and a hint of zesty lemon",
+        "price": 6.5,
+        "category": "Tea",
+        "available": false,
+        "keywords": ["peach", "lemon", "tea"]
+      }
+    ]
   }
 ]
