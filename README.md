@@ -4,6 +4,7 @@
 | :--- | :--- | :---: | :--- | :--- |
 | Nera Sofiya | 2410350-shawarma-house | Allergen and Halal Info | shop-2410350, feature-allergen-halal | src/features/allergen-halal |
 | Nur Aisyah Munirah | 2410656-Aisyah's-Kitchen | Ratings and Reviews | shop-2410656, feature-ratings-reviews | src/features/ratings-reviews |
+| Irdina Aliyah | 2415246-desserts-irdina | Favourites | shop-2415246, feature-favourites | src/features/favourites |
 | | |  |  | |
 
 
