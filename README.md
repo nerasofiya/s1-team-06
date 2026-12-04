@@ -4,8 +4,7 @@
 | :--- | :--- | :---: | :--- | :--- |
 | Nera Sofiya | 2410350-shawarma-house | Allergen and Halal Info | shop-2410350, feature-allergen-halal | src/features/allergen-halal |
 | Nur Aisyah Munirah | 2410656-Aisyah's-Kitchen | Ratings and Reviews | shop-2410656, feature-ratings-reviews | src/features/ratings-reviews |
-| | |  |  | |
-
+| Akalili Dahlia | 2416464-dahls-ramen | Opening hours and sold out | shop-2416464, feature-sold-out | src/features/opening-hours |
 
 # React + Vite
 
