@@ -108,6 +108,7 @@
         "name": "Miso Ramen",
         "price": 14.0,
         "category": "Ramen",
+        "available" : true,
         "keywords": ["miso", "ramen"]
       },
       {
@@ -149,6 +150,102 @@
         "category": "Drinks",
         "available": true,
         "keywords": ["green", "tea"]
+      }
+    ]
+  },
+  {
+    "id": "2410656-Malatang Aisyah",
+    "name": "Aisyah's Kitchen",
+    "location": "Mahallah Maryam, Block D",
+    "openHours": "9:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2410656-m1",
+        "name": "Spicy Mala",
+        "description": "Noodles cooked in spicy mala sauce",
+        "price": 10,
+        "category": "Noodles",
+        "available": true,
+        "popular": true,
+        "tags": ["Vegan", "Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m2",
+        "name": "Fried Noodles",
+        "description": "Stir-fried noodles cooked in savory soy sauce",
+        "price": 7,
+        "category": "Noodles",
+        "available": true,
+        "popular": true,
+        "tags": ["Vegetarian", "Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m3",
+        "name": "Curry Mee",
+        "description": "Rich coconut curry soup with yellow noodles",
+        "price": 15,
+        "category": "Noodles",
+        "available": true,
+        "popular": true,
+        "tags": ["Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m4",
+        "name": "Ayam Gepuk",
+        "description": "Chicken served with rice and gepuk sambal",
+        "price": 12,
+        "category": "Rice",
+        "available": true,
+        "popular": true,
+        "tags": ["Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m5",
+        "name": "Chicken Rice",
+        "description": "Chicken rice served with soup",
+        "price": 10,
+        "category": "Rice",
+        "available": true,
+        "popular": true,
+        "tags": ["Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m6",
+        "name": "Nasi Kandar",
+        "description": "Rice served with curry on top and fried chicken",
+        "price": 8,
+        "category": "Rice",
+        "available": true,
+        "popular": true,
+        "tags": ["Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m7",
+        "name": "Nasi Briyani",
+        "description": "Briyani rice served with chicken and papadem",
+        "price": 12,
+        "category": "Rice",
+        "available": true,
+        "tags": ["Nut-Free"]
+      },
+      {
+        "id": "2410656-m8",
+        "name": "Spaghetti Bolognese",
+        "description": "Homemade pasta with bolognese sauce",
+        "price": 10,
+        "category": "Noodles",
+        "available": true,
+        "tags": ["Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m9",
+        "name": "Nasi Kukus",
+        "description": "Steamed rice served with delicious sauce",
+        "price": 9,
+        "category": "Rice",
+        "available": true,
+        "tags": ["Vegan", "Dairy-Free", "Gluten-Free", "Nut-Free"]
       }
     ]
   },
