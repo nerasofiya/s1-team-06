@@ -5,7 +5,7 @@
 | Nera Sofiya | Shawarma House | Allergen and Halal Info | shop-2410350, feature-allergen-halal | src/features/allergen-halal |
 | Nur Aisyah Munirah | Aisyah's Kitchen | Ratings and Reviews | shop-2410656, feature-ratings-reviews | src/features/ratings-reviews |
 | Nur Azyuni | Universal Coffee | Promotions | shop-2413546, feature-promotions | src/features/promotions |
-| Irdina Aliyah | Sweet Treats | Favourites | shop-2415246, feature-favourites | src/feature/favourites |
+| Irdina Aliyah | Sweet Treats | Favourites | shop-2415246, feature-favourites |src/feature/favourites |
 | Akalili Dahlia | Dahl's Japanese Ramen | Opening hours and Sold Out | shop-2416464, feature-opening-hours-sold-out | src/feature/opening-soldout |
 
 
