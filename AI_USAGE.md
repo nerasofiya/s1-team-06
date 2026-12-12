@@ -83,7 +83,7 @@ One thing the AI got wrong and how I fixed it:
 
 ## 2410350 - feature Allergen & Halal
 - Tool(s): Gemini
-What I asked for: Debugging runtime errors, building and restoring the allergen and halal filtering and badge components (AllergenHalalBadges, AllergenHalalFilter, MenuItemCard, and VendorPage), and verifying the feature worked properly before pushing to GitHub.
+- What I asked for: Debugging runtime errors, building and restoring the allergen and halal filtering and badge components (AllergenHalalBadges, AllergenHalalFilter, MenuItemCard, and VendorPage), and verifying the feature worked properly before pushing to GitHub.
 - What I kept, changed or rejected, and why:
 Kept the halal and allergen filtering logic in VendorPage.jsx
 Rejected mixing filtering state into AllergenHalalBadges.jsx so display logic stays separated from menu filtering logic.
