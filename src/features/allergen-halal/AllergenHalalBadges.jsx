@@ -1,5 +1,3 @@
-//const isHalal = Boolean(item.halal);
-//const allergens = Array.isArray(item.allergens) ? item.allergens : [];
 import React from "react";
 
 export default function AllergenHalalBadges({ item }) {

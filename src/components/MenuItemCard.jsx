@@ -1,7 +1,6 @@
-// owner 2415246 · feature Favourites (added heart button)
-//
-
 import { memo } from "react";
+import AllergenHalalBadges from "../features/allergen-halal/AllergenHalalBadges.jsx";
+
 // MenuItemCard gets one item through props and reports clicks upward through onAdd.
 function MenuItemCard({ item, onAdd }) {
   return (
@@ -15,6 +14,7 @@ function MenuItemCard({ item, onAdd }) {
       )}
       <p className="tag">{item.category}</p>
       <h3>{item.name}</h3>
+      <AllergenHalalBadges item={item} />
       <p className="muted">{item.description}</p>
       <p className="price">RM {item.price.toFixed(2)}</p>
       <button

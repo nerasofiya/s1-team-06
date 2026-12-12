@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { useVendor } from "../hooks/useVendor.js";
 import { filterMenuByName } from "../features.js";
@@ -12,7 +12,7 @@ import { useFavourites } from "../features/favourites/useFavourites.js";
 function VendorPage() {
   const { id } = useParams();
   const { user } = useAuth();
-  const { isFavourite, toggle } = useFavourites(user?.uid); // ── feature Favourites · owner 2415246 ──
+  const { isFavourite } = useFavourites(user?.uid); // ── feature Favourites · owner 2415246 ──
 
   const [searchParams] = useSearchParams();
   const searchTerm = searchParams.get("q") || "";
@@ -20,10 +20,29 @@ function VendorPage() {
   const [excludedAllergens, setExcludedAllergens] = useState([]);
 
   const { vendor, menu, loading, error } = useVendor(id);
-  const filteredMenu = useMemo(
-    () => filterMenuByName(menu, searchTerm),
-    [menu, searchTerm],
-  );
+
+  const filteredMenu = useMemo(() => {
+    const baseList = filterMenuByName(menu, searchTerm) || [];
+
+    return baseList.filter((item) => {
+      const isHalal = item.halal !== undefined ? Boolean(item.halal) : true;
+      if (halalOnly && !isHalal) {
+        return false;
+      }
+
+      if (excludedAllergens.length > 0 && Array.isArray(item.allergens)) {
+        const hasExcluded = item.allergens.some((allergen) =>
+          excludedAllergens.includes(allergen),
+        );
+        if (hasExcluded) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }, [menu, searchTerm, halalOnly, excludedAllergens]);
+
   const handleToggleAllergen = (allergen) => {
     setExcludedAllergens((prev) =>
       prev.includes(allergen)
@@ -49,14 +68,12 @@ function VendorPage() {
       </p>
     );
 
-  const items = filteredMenu
-    ? filteredMenu.map((item) => ({
-        ...item,
-        vendorName: vendor.name,
-        vendorOwnerUid: vendor.ownerUid ?? null,
-        isFavourite: isFavourite(vendor.id, item.id), // ── feature Favourites · owner 2415246 ──
-      }))
-    : [];
+  const items = filteredMenu.map((item) => ({
+    ...item,
+    vendorName: vendor.name,
+    vendorOwnerUid: vendor.ownerUid ?? null,
+    isFavourite: isFavourite(vendor.id, item.id), // ── feature Favourites · owner 2415246 ──
+  }));
 
   return (
     <section>
@@ -68,6 +85,13 @@ function VendorPage() {
         {vendor.location} · {vendor.openHours}
       </p>
       <MenuSearch />
+      <AllergenHalalFilter
+        halalOnly={halalOnly}
+        onHalalChange={setHalalOnly}
+        excludedAllergens={excludedAllergens}
+        onToggleAllergen={handleToggleAllergen}
+        onReset={handleResetFilters}
+      />
       <MenuList items={items} />
     </section>
   );

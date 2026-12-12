@@ -9,14 +9,6 @@ function MenuList({ items }) {
     return <p className="muted">No items on this menu yet.</p>;
   }
 
-  if (filteredItems.length === 0) {
-    return (
-      <p className="muted">
-        No menu items match your halal or allergen filters.
-      </p>
-    );
-  }
-
   return (
     <div className="grid">
       {items.map((item) => (
