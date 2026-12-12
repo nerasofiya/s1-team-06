@@ -1,5 +1,6 @@
 import { memo } from "react";
-// MenuItemCard gets one item through props and reports clicks upward through onAdd.
+import AllergenHalalBadges from "../features/allergen-halal/AllergenHalalBadges";
+
 function MenuItemCard({ item, onAdd }) {
   return (
     <article className="card menu-card">
@@ -14,6 +15,7 @@ function MenuItemCard({ item, onAdd }) {
       <h3>{item.name}</h3>
       <p className="muted">{item.description}</p>
       <p className="price">RM {item.price.toFixed(2)}</p>
+      <AllergenHalalBadges item={item} />
       <button
         className="btn"
         disabled={!item.available}

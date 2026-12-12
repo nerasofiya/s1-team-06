@@ -6,13 +6,17 @@ import {
   setItemAvailable,
   deleteMenuItem,
 } from "../services/vendors.js";
+import VendorAllergenEditor from "../features/allergen-halal/VendorAllergenEditor.jsx";
 
+const ALLERGEN_OPTIONS = ["Nuts", "Dairy", "Eggs", "Gluten", "Soy", "Seafood"];
 const EMPTY = {
   name: "",
   description: "",
   price: "",
   category: "",
   photoUrl: "",
+  halal: true,
+  allergens: [],
 };
 
 function MenuManager({ vendorId }) {
@@ -33,39 +37,57 @@ function MenuManager({ vendorId }) {
         ...values,
         name: values.name.trim(),
         price,
+        halal: Boolean(values.halal),
+        allergens: values.allergens,
       });
+
       setValues(EMPTY);
     } catch (err) {
       setError(err.message);
     }
+  }
+  function toggleNewAllergen(allergen) {
+    setValues((prev) => {
+      const exists = prev.allergens.includes(allergen);
+      return {
+        ...prev,
+        allergens: exists
+          ? prev.allergens.filter((a) => a !== allergen)
+          : [...prev.allergens, allergen],
+      };
+    });
   }
 
   return (
     <div className="dash-grid">
       <ul className="card cart-list">
         {menu.map((item) => (
-          <li key={item.id} className="cart-line">
-            <p className="cart-name">
-              {item.name} · RM
-              {Number(item.price).toFixed(2)}
+          <li key={item.id} className="cart-line menu-manager-item">
+            <p className="cart-name menu-item-title">
+              {item.name} · RM{Number(item.price).toFixed(2)}
             </p>
-            <label>
-              <input
-                type="checkbox"
-                checked={item.available}
-                onChange={(e) =>
-                  setItemAvailable(vendorId, item.id, e.target.checked)
-                }
-              />{" "}
-              Available
-            </label>
-            <button
-              type="button"
-              className="link danger"
-              onClick={() => deleteMenuItem(vendorId, item.id)}
-            >
-              Delete
-            </button>
+
+            <VendorAllergenEditor vendorId={vendorId} item={item} />
+
+            <div className="menu-item-actions">
+              <label className="menu-available-toggle">
+                <input
+                  type="checkbox"
+                  checked={item.available}
+                  onChange={(e) =>
+                    setItemAvailable(vendorId, item.id, e.target.checked)
+                  }
+                />{" "}
+                Available
+              </label>
+              <button
+                type="button"
+                className="link danger"
+                onClick={() => deleteMenuItem(vendorId, item.id)}
+              >
+                Delete
+              </button>
+            </div>
           </li>
         ))}
       </ul>
@@ -81,6 +103,31 @@ function MenuManager({ vendorId }) {
             onChange={handleChange}
           />
         ))}
+        <label>
+          <input
+            type="checkbox"
+            checked={values.halal}
+            onChange={(e) =>
+              setValues((prev) => ({ ...prev, halal: e.target.checked }))
+            }
+          />{" "}
+          Halal item
+        </label>
+
+        <div>
+          <span className="muted">Allergens:</span>
+          {ALLERGEN_OPTIONS.map((allergen) => (
+            <label key={allergen} style={{ marginLeft: "0.5rem" }}>
+              <input
+                type="checkbox"
+                checked={values.allergens.includes(allergen)}
+                onChange={() => toggleNewAllergen(allergen)}
+              />{" "}
+              {allergen}
+            </label>
+          ))}
+        </div>
+
         {error && (
           <p className="field-error" role="alert">
             {error}
