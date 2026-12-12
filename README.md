@@ -1,3 +1,15 @@
+## Group number 06
+
+| Name | Shop | Feature | Branch | Folder |
+| :--- | :--- | :---: | :--- | :--- |
+| Nera Sofiya | Shawarma House | Allergen and Halal Info | shop-2410350, feature-allergen-halal | src/features/allergen-halal |
+| Nur Aisyah Munirah | Aisyah's Kitchen | Ratings and Reviews | shop-2410656, feature-ratings-reviews | src/features/ratings-reviews |
+| Nur Azyuni | Universal Coffee | Promotions | shop-2413546, feature-promotions | src/features/promotions |
+| Irdina Aliyah | Sweet Treats | Favourites | shop-2415246, feature-favourites |src/feature/favourites |
+| Akalili Dahlia | Dahl's Japanese Ramen | Opening hours and Sold Out | shop-2416464, feature-opening-hours-sold-out | src/feature/opening-soldout |
+
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
@@ -15,9 +27,7 @@ The React Compiler is not enabled on this template because of its impact on dev 
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
 
-## Credits
-Vendor 2 - 2416464 (Dahlia)
-Vendor 3 - 2415246 (Irdina)
 
 ## Live URL
 https://campuseats-2410350.web.app
+

@@ -79,5 +79,318 @@
         "keywords": ["middle", "eastern", "milk", "pudding"]
       }
     ]
+  },
+  {
+    "id": "2416464-dahls-ramen",
+    "name": "Dahl's Japanese Ramen",
+    "location": "Mahallah Asma, Block C",
+    "openHours": "11:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2416464-m1",
+        "name": "Spicy Tonkotsu Ramen",
+        "price": 15.0,
+        "category": "Ramen",
+        "available": true,
+        "keywords": ["spicy", "tonkotsu", "ramen"]
+      },
+      {
+        "id": "2416464-m2",
+        "name": "Shoyu Ramen",
+        "price": 13.0,
+        "category": "Ramen",
+        "available": true,
+        "keywords": ["shoyu", "ramen"]
+      },
+      {
+        "id": "2416464-m3",
+        "name": "Miso Ramen",
+        "price": 14.0,
+        "category": "Ramen",
+        "available" : true,
+        "keywords": ["miso", "ramen"]
+      },
+      {
+        "id": "2416464-m4",
+        "name": "Gyoza (5 pcs)",
+        "price": 6.0,
+        "category": "Sides",
+        "available": true,
+        "keywords": ["gyoza"]
+      },
+      {
+        "id": "2416464-m5",
+        "name": "Karaage Chicken",
+        "price": 7.5,
+        "category": "Sides",
+        "available": true,
+        "keywords": ["karaage", "chicken"]
+      },
+      {
+        "id": "2416464-m6",
+        "name": "Matcha Strawberry",
+        "price": 5.5,
+        "category": "Drinks",
+        "available": true,
+        "keywords": ["matcha", "strawberry"]
+      },
+      {
+        "id": "2416464-m7",
+        "name": "Japanese Lemonade",
+        "price": 4.0,
+        "category": "Drinks",
+        "available": true,
+        "keywords": ["japanese", "lemonade"]
+      },
+      {
+        "id": "2416464-m8",
+        "name": "Green Tea",
+        "price": 2.0,
+        "category": "Drinks",
+        "available": true,
+        "keywords": ["green", "tea"]
+      }
+    ]
+  },
+  {
+    "id": "2410656-Malatang Aisyah",
+    "name": "Aisyah's Kitchen",
+    "location": "Mahallah Maryam, Block D",
+    "openHours": "9:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2410656-m1",
+        "name": "Spicy Mala",
+        "description": "Noodles cooked in spicy mala sauce",
+        "price": 10,
+        "category": "Noodles",
+        "available": true,
+        "popular": true,
+        "tags": ["Vegan", "Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m2",
+        "name": "Fried Noodles",
+        "description": "Stir-fried noodles cooked in savory soy sauce",
+        "price": 7,
+        "category": "Noodles",
+        "available": true,
+        "popular": true,
+        "tags": ["Vegetarian", "Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m3",
+        "name": "Curry Mee",
+        "description": "Rich coconut curry soup with yellow noodles",
+        "price": 15,
+        "category": "Noodles",
+        "available": true,
+        "popular": true,
+        "tags": ["Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m4",
+        "name": "Ayam Gepuk",
+        "description": "Chicken served with rice and gepuk sambal",
+        "price": 12,
+        "category": "Rice",
+        "available": true,
+        "popular": true,
+        "tags": ["Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m5",
+        "name": "Chicken Rice",
+        "description": "Chicken rice served with soup",
+        "price": 10,
+        "category": "Rice",
+        "available": true,
+        "popular": true,
+        "tags": ["Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m6",
+        "name": "Nasi Kandar",
+        "description": "Rice served with curry on top and fried chicken",
+        "price": 8,
+        "category": "Rice",
+        "available": true,
+        "popular": true,
+        "tags": ["Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m7",
+        "name": "Nasi Briyani",
+        "description": "Briyani rice served with chicken and papadem",
+        "price": 12,
+        "category": "Rice",
+        "available": true,
+        "tags": ["Nut-Free"]
+      },
+      {
+        "id": "2410656-m8",
+        "name": "Spaghetti Bolognese",
+        "description": "Homemade pasta with bolognese sauce",
+        "price": 10,
+        "category": "Noodles",
+        "available": true,
+        "tags": ["Dairy-Free", "Nut-Free"]
+      },
+      {
+        "id": "2410656-m9",
+        "name": "Nasi Kukus",
+        "description": "Steamed rice served with delicious sauce",
+        "price": 9,
+        "category": "Rice",
+        "available": true,
+        "tags": ["Vegan", "Dairy-Free", "Gluten-Free", "Nut-Free"]
+      }
+    ]
+  },
+  {
+    "id": "2415246-desserts-irdina",
+    "name": "Sweet Treats",
+    "location": "Mahallah Maryam, Ground Floor",
+    "openHours": "9:00 am - 8:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2415246-m1",
+        "name": "Strawberry Cheesecake",
+        "description": "Creamy baked cheesecake topped with strawberries",
+        "price": 9.0,
+        "category": "Cakes",
+        "available": true,
+        "keywords": ["strawberry", "cheesecake"]
+      },
+      {
+        "id": "2415246-m2",
+        "name": "Chocolate Fudge Cake",
+        "description": "Moist chocolate sponge layered with fudge frosting",
+        "price": 8.0,
+        "category": "Cakes",
+        "available": true,
+        "keywords": ["chocolate", "fudge", "cake"]
+      },
+      {
+        "id": "2415246-m3",
+        "name": "Matcha Crepe Cake",
+        "description": "Delicate thin layers of matcha crepes with fresh cream",
+        "price": 10.0,
+        "category": "Cakes",
+        "available": false,
+        "keywords": ["matcha", "crepe", "cake"]
+      },
+      {
+        "id": "2415246-m4",
+        "name": "Mango Pudding",
+        "description": "Smooth chilled pudding made with fresh mango",
+        "price": 5.0,
+        "category": "Desserts",
+        "available": true,
+        "keywords": ["mango", "pudding"]
+      },
+      {
+        "id": "2415246-m5",
+        "name": "Cinnamon Roll",
+        "description": "Warm dough swirled with cinnamon and topped with icing",
+        "price": 5.5,
+        "category": "Pastries",
+        "available": true,
+        "keywords": ["cinnamon", "roll"]
+      },
+      {
+        "id": "2415246-m6",
+        "name": "Butter Croissant",
+        "description": "Flaky, buttery French-style golden pastry",
+        "price": 4.5,
+        "category": "Pastries",
+        "available": true,
+        "keywords": ["butter", "croissant"]
+      },
+      {
+        "id": "2415246-m7",
+        "name": "Hot Chocolate",
+        "description": "Rich Belgian chocolate with steamed milk and marshmallows",
+        "price": 6.5,
+        "category": "Drinks",
+        "available": false,
+        "keywords": ["hot", "chocolate"]
+      },
+      {
+        "id": "2415246-m8",
+        "name": "Mango Smoothie",
+        "description": "Blended fresh mangoes with yogurt and honey",
+        "price": 8.0,
+        "category": "Drinks",
+        "available": true,
+        "keywords": ["mango", "smoothie"]
+      }
+    ]
+  },
+  {
+    "id": "2413546-Universal-Coffee",
+    "name": "Universal Coffee",
+    "location": "Mahallah Asma, Block A",
+    "openHours": "10:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2413546-uc-1",
+        "name": "Caffe Latte",
+        "description": "Smooth espresso blended with steamed milk and a light layer of microfoam",
+        "price": 7.0,
+        "category": "Coffee",
+        "available": true,
+        "keywords": ["caffe", "latte", "coffee"]
+      },
+      {
+        "id": "2413546-uc-2",
+        "name": "Caramel Macchiato",
+        "description": "Fresh espresso poured over vanilla-flavoured milk and finished with caramel drizzle",
+        "price": 8.5,
+        "category": "Coffee",
+        "available": true,
+        "keywords": ["caramel", "macchiato", "coffee"]
+      },
+      {
+        "id": "2413546-uc-3",
+        "name": "Americano",
+        "description": "Bold espresso shots diluted with hot water",
+        "price": 5.5,
+        "category": "Coffee",
+        "available": true,
+        "keywords": ["americano", "coffee"]
+      },
+      {
+        "id": "2413546-uc-4",
+        "name": "Matcha Latte",
+        "description": "Premium Japanese green tea powder whisked with sweetened milk",
+        "price": 8.0,
+        "category": "Non-Coffee",
+        "available": true,
+        "keywords": ["matcha", "latte"]
+      },
+      {
+        "id": "2413546-uc-5",
+        "name": "Chocolate Hazelnut",
+        "description": "Rich chocolate drink infused with sweet, nutty hazelnut syrup",
+        "price": 8.0,
+        "category": "Non-Coffee",
+        "available": true,
+        "keywords": ["chocolate", "hazelnut"]
+      },
+      {
+        "id": "2413546-uc-6",
+        "name": "Peach Lemon Tea",
+        "description": "Refreshing iced tea infused with sweet peach puree and a hint of zesty lemon",
+        "price": 6.5,
+        "category": "Tea",
+        "available": false,
+        "keywords": ["peach", "lemon", "tea"]
+      }
+    ]
   }
 ]
