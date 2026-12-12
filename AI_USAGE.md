@@ -69,3 +69,14 @@ What I kept or changed:
 One thing the AI got wrong and how I fixed it:
 1. -
 2. The AI initially assumed the broken order item text (`$ {i.name}`) on the vendor dashboard was inside `DashboardPage.jsx`; I checked and located it in the `VendorOrders.jsx` instead, located the newline splitting `$` from `{i.name}`, and fixed the template literal on one line.
+
+<br>
+
+## 2415246 - feature Favourites
+- Tool(s): Qwen AI
+- What I asked: 
+  I asked to help me understand implementing the Favourites feature.
+- What AI gave: 
+  The AI guide me step by step with full explanations on how to implement the Favourites feature. However, there are incomplete codes, and the AI doesn't follow the group project rules.
+- What I changed: 
+  To follow the group project rules, I moved the feature files into `src/features/favourites/`, changed some codes, and added `useFavourites.js` hook. I added missing code such as when the items shown as "Sold out". I also updated `MenuItemCard.jsx` and `MenuList.jsx` to pass the heart button props.

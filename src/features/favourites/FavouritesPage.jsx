@@ -6,6 +6,7 @@ import { useCart } from '../../hooks/useCart.js'
 import { useFavourites } from './useFavourites.js'
 import MenuItemCard from '../../components/MenuItemCard.jsx'
 import { Loading } from '../../components/Status.jsx'
+import './favouritesIndex.css'
 
 function FavouritesPage() {
   const { user } = useAuth()
@@ -37,32 +38,34 @@ function FavouritesPage() {
       <h2 className="section-title">My Favourites</h2>
       <p className="muted">Saved by shop — add a whole shop to cart in one tap.</p>
 
-      {Object.entries(groups).map(([vid, group]) => (
-        <div key={vid} style={{ marginTop: '1rem', paddingTop: '0.7rem', borderTop: '1px solid #e5e7eb' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', margin: '0 0 0.5rem' }}>
-            <h3 style={{ margin: 0, flex: 1 }}>{group.vendorName}</h3>
-            <button
-              className="btn btn-small"
-              style={{ width: '180px', flexShrink: 0, whiteSpace: 'nowrap', borderRadius: '999px' }}
-              onClick={() => group.items.forEach((i) => addToCart(i))}
-            >
-              Add all to cart
-            </button>
+      {Object.entries(groups)
+        .sort(([vidA], [vidB]) => vidA.localeCompare(vidB))
+        .map(([vid, group]) => (
+          <div key={vid} className="fav-shop">
+            <div className="fav-shop-head">
+              <h3 className="fav-shop-name">{group.vendorName}</h3>
+              <button
+                className="btn btn-small fav-btn-add-all"
+                onClick={() => group.items.forEach((i) => addToCart(i))}
+              >
+                Add all to cart
+              </button>
+            </div>
+            
+            <div className="grid">
+              {group.items.map((item) => (
+                <MenuItemCard
+                  key={`${item.vendorId}-${item.id}`}
+                  item={item}
+                  onAdd={addToCart}
+                  isFavourite={true}
+                  onToggleFavourite={() => toggle(item)}
+                />
+              ))}
+            </div>
           </div>
-          
-          <div className="grid">
-            {group.items.map((item) => (
-              <MenuItemCard
-                key={`${item.vendorId}-${item.id}`}
-                item={item}
-                onAdd={addToCart}
-                isFavourite={true}
-                onToggleFavourite={() => toggle(item)}
-              />
-            ))}
-          </div>
-        </div>
-      ))}
+        ))
+      }
     </section>
   )
 }
