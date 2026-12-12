@@ -25,23 +25,44 @@ function FavouritesPage() {
     )
   }
 
+  const groups = items.reduce((acc, item) => { // group items by vendor
+    const vid = item.vendorId
+    if (!acc[vid]) acc[vid] = { vendorName: item.vendorName || vid, items: [] }
+    acc[vid].items.push(item)
+    return acc
+  }, {})
+  
   return (
     <section>
       <h2 className="section-title">My Favourites</h2>
-      <p className="muted">Click the heart again to remove, or add directly to your cart.</p>
-      
-      {/* Reuse the same card from the menu. */}
-      <div className="grid">
-        {items.map((item) => (
-          <MenuItemCard 
-            key={`${item.vendorId}-${item.id}`} 
-            item={item} 
-            onAdd={addToCart}
-            isFavourite={true}
-            onToggleFavourite={() => toggle(item)} 
-          />
-        ))}
-      </div>
+      <p className="muted">Saved by shop — add a whole shop to cart in one tap.</p>
+
+      {Object.entries(groups).map(([vid, group]) => (
+        <div key={vid} style={{ marginTop: '1rem', paddingTop: '0.7rem', borderTop: '1px solid #e5e7eb' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', margin: '0 0 0.5rem' }}>
+            <h3 style={{ margin: 0, flex: 1 }}>{group.vendorName}</h3>
+            <button
+              className="btn btn-small"
+              style={{ width: '180px', flexShrink: 0, whiteSpace: 'nowrap', borderRadius: '999px' }}
+              onClick={() => group.items.forEach((i) => addToCart(i))}
+            >
+              Add all to cart
+            </button>
+          </div>
+          
+          <div className="grid">
+            {group.items.map((item) => (
+              <MenuItemCard
+                key={`${item.vendorId}-${item.id}`}
+                item={item}
+                onAdd={addToCart}
+                isFavourite={true}
+                onToggleFavourite={() => toggle(item)}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
     </section>
   )
 }
