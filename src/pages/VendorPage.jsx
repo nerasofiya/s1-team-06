@@ -1,21 +1,36 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { useVendor } from "../hooks/useVendor.js";
 import { filterMenuByName } from "../features.js";
 import MenuSearch from "../components/MenuSearch.jsx";
 import MenuList from "../components/MenuList.jsx";
+import AllergenHalalFilter from "../features/allergen-halal/AllergenHalalFilter.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
 
 function VendorPage() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const searchTerm = searchParams.get("q") || "";
+  const [halalOnly, setHalalOnly] = useState(false);
+  const [excludedAllergens, setExcludedAllergens] = useState([]);
 
   const { vendor, menu, loading, error } = useVendor(id);
   const filteredMenu = useMemo(
     () => filterMenuByName(menu, searchTerm),
     [menu, searchTerm],
   );
+  const handleToggleAllergen = (allergen) => {
+    setExcludedAllergens((prev) =>
+      prev.includes(allergen)
+        ? prev.filter((item) => item !== allergen)
+        : [...prev, allergen],
+    );
+  };
+
+  const handleResetFilters = () => {
+    setHalalOnly(false);
+    setExcludedAllergens([]);
+  };
 
   if (loading) return <Loading />;
   if (error)
@@ -45,7 +60,19 @@ function VendorPage() {
         {vendor.location} · {vendor.openHours}
       </p>
       <MenuSearch />
-      <MenuList items={items} />
+      <AllergenHalalFilter
+        halalOnly={halalOnly}
+        onHalalChange={setHalalOnly}
+        excludedAllergens={excludedAllergens}
+        onToggleAllergen={handleToggleAllergen}
+        onReset={handleResetFilters}
+      />
+
+      <MenuList
+        items={items}
+        halalOnly={halalOnly}
+        excludedAllergens={excludedAllergens}
+      />
     </section>
   );
 }
