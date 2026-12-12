@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { useVendor } from "../hooks/useVendor.js";
 import { filterMenuByName } from "../features.js";
@@ -6,9 +6,14 @@ import MenuSearch from "../components/MenuSearch.jsx";
 import MenuList from "../components/MenuList.jsx";
 import AllergenHalalFilter from "../features/allergen-halal/AllergenHalalFilter.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
+import { useAuth } from "../hooks/useAuth.js";
+import { useFavourites } from "../features/favourites/useFavourites.js";
 
 function VendorPage() {
   const { id } = useParams();
+  const { user } = useAuth();
+  const { isFavourite, toggle } = useFavourites(user?.uid); // ── feature Favourites · owner 2415246 ──
+
   const [searchParams] = useSearchParams();
   const searchTerm = searchParams.get("q") || "";
   const [halalOnly, setHalalOnly] = useState(false);
@@ -44,11 +49,14 @@ function VendorPage() {
       </p>
     );
 
-  const items = filteredMenu.map((item) => ({
-    ...item,
-    vendorName: vendor.name,
-    vendorOwnerUid: vendor.ownerUid ?? null,
-  }));
+  const items = filteredMenu
+    ? filteredMenu.map((item) => ({
+        ...item,
+        vendorName: vendor.name,
+        vendorOwnerUid: vendor.ownerUid ?? null,
+        isFavourite: isFavourite(vendor.id, item.id), // ── feature Favourites · owner 2415246 ──
+      }))
+    : [];
 
   return (
     <section>
@@ -60,19 +68,7 @@ function VendorPage() {
         {vendor.location} · {vendor.openHours}
       </p>
       <MenuSearch />
-      <AllergenHalalFilter
-        halalOnly={halalOnly}
-        onHalalChange={setHalalOnly}
-        excludedAllergens={excludedAllergens}
-        onToggleAllergen={handleToggleAllergen}
-        onReset={handleResetFilters}
-      />
-
-      <MenuList
-        items={items}
-        halalOnly={halalOnly}
-        excludedAllergens={excludedAllergens}
-      />
+      <MenuList items={items} />
     </section>
   );
 }

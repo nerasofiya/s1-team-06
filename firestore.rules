@@ -56,5 +56,10 @@ service cloud.firestore {
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received';
     }
+
+    // ── feature Favourites · owner 2415246 ──
+    match /favourites/{uid} {
+      allow read, write: if isUser(uid);
+    }
   }
 }
