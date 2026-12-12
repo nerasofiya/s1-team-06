@@ -9,6 +9,7 @@
 | Akalili Dahlia | Dahl's Japanese Ramen | Opening hours and Sold Out | shop-2416464, feature-opening-hours-sold-out | src/feature/opening-soldout |
 
 
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

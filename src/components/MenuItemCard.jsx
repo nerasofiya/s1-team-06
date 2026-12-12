@@ -1,9 +1,10 @@
-// owner 2415246 · feature Favourites (added heart button)
-// 
-
 import { memo } from "react";
+import AllergenHalalBadges from "../features/allergen-halal/AllergenHalalBadges.jsx";
+
 // MenuItemCard gets one item through props and reports clicks upward through onAdd.
 function MenuItemCard({ item, onAdd, isFavourite, onToggleFavourite }) {
+  const activeFavourite = isFavourite ?? item.isFavourite;
+
   return (
     <article className="card menu-card">
       {item.photoUrl ? (
@@ -15,10 +16,11 @@ function MenuItemCard({ item, onAdd, isFavourite, onToggleFavourite }) {
       )}
       <p className="tag">{item.category}</p>
       <h3>{item.name}</h3>
+      <AllergenHalalBadges item={item} />
       <p className="muted">{item.description}</p>
       <p className="price">RM {item.price.toFixed(2)}</p>
-      
-      <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
+
+      <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.5rem" }}>
         <button
           className="btn"
           disabled={!item.available}
@@ -27,16 +29,25 @@ function MenuItemCard({ item, onAdd, isFavourite, onToggleFavourite }) {
         >
           {item.available ? "Add to cart" : "Sold out"}
         </button>
-        
+
         {/* [2415246] The Heart Button */}
         {onToggleFavourite && (
           <button
             type="button"
             onClick={() => onToggleFavourite(item)}
-            style={{ background: 'none', border: '1px solid #ddd', borderRadius: '4px', fontSize: '1.2rem', cursor: 'pointer', padding: '0 0.5rem' }}
-            aria-label={isFavourite ? "Remove from favourites" : "Add to favourites"}
+            style={{
+              background: "none",
+              border: "1px solid #ddd",
+              borderRadius: "4px",
+              fontSize: "1.2rem",
+              cursor: "pointer",
+              padding: "0 0.5rem",
+            }}
+            aria-label={
+              activeFavourite ? "Remove from favourites" : "Add to favourites"
+            }
           >
-            {isFavourite ? "❤️" : "🤍"}
+            {activeFavourite ? "❤️" : "🤍"}
           </button>
         )}
       </div>

@@ -395,4 +395,230 @@ a.card:hover {
   .header { flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1rem; }
   .nav { flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.95rem; }
   .container { padding: 1rem; }
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+/* feature Allergen and halal info */
+.badge-halal {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #e6f4f1;
+  color: #00695c;
+}
+
+.badge-allergen {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: #fff8e1;
+  color: #b26a00;
+}
+
+.filter-panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 12px 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filter-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #00695c;
+  cursor: pointer;
+}
+
+.filter-reset {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.filter-allergens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: #fff8e1;
+  border-color: #f59e0b;
+  color: #b26a00;
+  font-weight: 600;
+}
+
+ul.cart-list,
+ul.cart-list > li.cart-line {
+  overflow: visible;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+ul.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+ul.cart-list > li.cart-line.menu-manager-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  width: 100%;
+}
+
+.menu-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.menu-item-top .cart-name {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.menu-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.menu-available-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.vendor-allergen-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  padding: 0.7rem 0.9rem;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #f6f8f8;
+  border: 1px solid #e3e8e8;
+  border-radius: 8px;
+}
+
+.vendor-allergen-checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.85rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.vendor-halal-toggle,
+.vendor-allergen-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.vendor-halal-toggle {
+  font-weight: 600;
+  padding-right: 0.55rem;
+  border-right: 1px solid #d6dfdf;
+}
+
+.vendor-allergen-editor .btn,
+.vendor-allergen-editor .btn-sm {
+  width: auto;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.dash-grid {
+  margin-top: 1.5rem;
+}
+
+ul.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1 rem;
+}
+
+ul.cart-list > li.cart-line.menu-manager-item {
+  margin-bottom: 0;
 }
