@@ -12,7 +12,7 @@ import { useFavourites } from "../features/favourites/useFavourites.js";
 function VendorPage() {
   const { id } = useParams();
   const { user } = useAuth();
-  const { isFavourite } = useFavourites(user?.uid); // ── feature Favourites · owner 2415246 ──
+  const { isFavourite, toggle } = useFavourites(user?.uid); // ── feature Favourites · owner 2415246 ──
 
   const [searchParams] = useSearchParams();
   const searchTerm = searchParams.get("q") || "";
@@ -92,7 +92,7 @@ function VendorPage() {
         onToggleAllergen={handleToggleAllergen}
         onReset={handleResetFilters}
       />
-      <MenuList items={items} />
+      <MenuList items={items} onToggleFavourite={toggle} />
     </section>
   );
 }
