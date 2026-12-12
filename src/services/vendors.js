@@ -107,7 +107,7 @@ export const deleteMenuItem = (vendorId, itemId) =>
 
 // seedDemoData: change ONE line so seeded shops are approved demo shops:
 //   batch.set(doc(db, 'vendors', id), { ...vendor, approved: true, ownerUid: null })
-export async function seedDemoData(vendors = []) {
+/* export async function seedDemoData(vendors = []) {
   const batch = writeBatch(db);
   for (const vendor of vendors) {
     const { id, ...data } = vendor;
@@ -115,6 +115,32 @@ export async function seedDemoData(vendors = []) {
       ? doc(db, "vendors", id)
       : doc(collection(db, "vendors"));
     batch.set(vendorRef, { ...data, approved: true, ownerUid: null });
+  }
+  await batch.commit();
+} */
+
+export async function seedDemoData(vendors = []) {
+  const batch = writeBatch(db);
+  for (const vendor of vendors) {
+    const { id, menu = [], ...data } = vendor;
+    const vendorRef = id
+      ? doc(db, "vendors", id)
+      : doc(collection(db, "vendors"));
+
+    batch.set(vendorRef, { ...data, approved: true, ownerUid: null });
+
+    for (const item of menu) {
+      const { id: itemId, ...itemData } = item;
+      const menuItemRef = itemId
+        ? doc(db, "vendors", vendorRef.id, "menu", itemId)
+        : doc(collection(db, "vendors", vendorRef.id, "menu"));
+
+      batch.set(menuItemRef, {
+        ...itemData,
+        photoUrl: itemData.photoUrl ?? null,
+        available: itemData.available ?? true,
+      });
+    }
   }
   await batch.commit();
 }
