@@ -4,6 +4,7 @@ import AllergenHalalBadges from "../features/allergen-halal/AllergenHalalBadges.
 // MenuItemCard gets one item through props and reports clicks upward through onAdd.
 function MenuItemCard({ item, onAdd, isFavourite, onToggleFavourite }) {
   const activeFavourite = isFavourite ?? item.isFavourite;
+  const soldOut = item.available === false; // ── feature Opening hours and Sold Out · owner 2416464 ──
 
   return (
     <article className="card menu-card">
@@ -23,11 +24,11 @@ function MenuItemCard({ item, onAdd, isFavourite, onToggleFavourite }) {
       <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.5rem" }}>
         <button
           className="btn"
-          disabled={!item.available}
+          disabled={soldOut}
           onClick={() => onAdd(item)}
           style={{ flex: 1 }}
         >
-          {item.available ? "Add to cart" : "Sold out"}
+          {soldOut ? "Sold out" : "Add to cart"}
         </button>
 
         {/* [2415246] The Heart Button */}
