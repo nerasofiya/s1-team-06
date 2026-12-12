@@ -82,10 +82,10 @@ One thing the AI got wrong and how I fixed it:
   To follow the group project rules, I moved the feature files into `src/features/favourites/`, changed some codes, and added `useFavourites.js` hook. I added missing code such as when the items shown as "Sold out". I also updated `MenuItemCard.jsx` and `MenuList.jsx` to pass the heart button props.
 
 ## 2410350 - feature Allergen & Halal
-Tool(s): Gemini
+- Tool(s): Gemini
 What I asked for: Debugging runtime errors, building and restoring the allergen and halal filtering and badge components (AllergenHalalBadges, AllergenHalalFilter, MenuItemCard, and VendorPage), and verifying the feature worked properly before pushing to GitHub.
-What I kept, changed or rejected, and why:
+- What I kept, changed or rejected, and why:
 Kept the halal and allergen filtering logic in VendorPage.jsx
 Rejected mixing filtering state into AllergenHalalBadges.jsx so display logic stays separated from menu filtering logic.
-One thing the AI got wrong and how I fixed it:
+- One thing the AI got wrong and how I fixed it:
 Filter code referencing halalOnly ended up inside AllergenHalalBadges.jsx, causing an Uncaught ReferenceError: halalOnly is not defined crash on render; I fixed it by removing the filter check from AllergenHalalBadges.jsx so it only reads item props and keeping all halalOnly and excludedAllergens filtering inside VendorPage.jsx.
