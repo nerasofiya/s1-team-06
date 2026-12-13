@@ -95,3 +95,9 @@ Filter code referencing halalOnly ended up inside AllergenHalalBadges.jsx, causi
 -What I asked for: Debugging errors, help build the ratings and reviews feature and help with firebase console rules. Help me understand how to start 
 - What I kept, changed or rejected, and why: changed file paths and mismatch names. kept the rate and reviews features
 - One thing the AI got wrong and how I fixed it: didnt show the reviews on the vendor page so i fixed it by building the feature in the dashboard page.
+
+## 2413546 - Feature Promotions
+- Tool(s): Google Gemini
+-What I asked for: Help build the promotion features and firestore rules. Help with the upgrading the layout,  debugging errors as well as guiding on the steps to create the features.
+- What I kept, changed or rejected, and why: kept the feature functions. I changed a bit of the layout and the mismatched file names. I also separated the files to match what it does so that it will look more organized.
+- One thing the AI got wrong and how I fixed it: for the promotion manager, it did not show the placeholders clearly like what is each textboxes meant for so I changed it so that it shows clearly and easier to understand. I also make the UI prettier for it. 

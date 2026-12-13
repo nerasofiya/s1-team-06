@@ -9,6 +9,8 @@ import { Loading, ErrorMessage } from "../components/Status.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 import { useFavourites } from "../features/favourites/useFavourites.js";
 import ReviewList from "../features/ratings/ReviewList.jsx";
+import PromoBanner from "../features/promotions/promoBanner.jsx"; // ── feature Promotions · owner 2413546 ──
+import PromoManager from "../features/promotions/promoManager.jsx"; // ── feature Promotions · owner 2413546 ──
 
 function VendorPage() {
   const { id } = useParams();
@@ -85,6 +87,7 @@ function VendorPage() {
       <p className="muted">
         {vendor.location} · {vendor.openHours}
       </p>
+      <PromoBanner vendorId={vendor.id} vendorName={vendor.name} /> {/* ── feature Promotions · owner 2413546 ── */}
       <MenuSearch />
       <AllergenHalalFilter
         halalOnly={halalOnly}
@@ -94,6 +97,7 @@ function VendorPage() {
         onReset={handleResetFilters}
       />
       <MenuList items={items} onToggleFavourite={toggle} />
+      <PromoManager vendor={vendor} /> {/* ── feature Promotions · owner 2413546 ── */}
       <ReviewList vendorId={vendor.id} />
     </section>
   );
