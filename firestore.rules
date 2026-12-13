@@ -93,5 +93,16 @@ service cloud.firestore {
 
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
+
+    // ── feature Promotions · owner 2413546 ──
+    match /promos/{promoId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.vendorId is string
+        && request.resource.data.code is string
+        && (isAdmin() || vendorOwner(request.resource.data.vendorId) == request.auth.uid);
+      allow update, delete: if signedIn()
+        && (isAdmin() || vendorOwner(resource.data.vendorId) == request.auth.uid);
+    }
   }
 }
