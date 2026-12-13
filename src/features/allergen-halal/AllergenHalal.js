@@ -1,5 +1,6 @@
 // Feature: Allergen and Halal Helpers & Firestore Actions
 // Owner: 2410350
+
 import { doc, updateDoc } from "firebase/firestore";
 import { db } from "../../firebase.js"; // adjust path if your firebase export lives elsewhere
 
@@ -24,7 +25,7 @@ export function getItemDietaryInfo(item) {
   };
 }
 
-// Toggle an allergen string in an array (returns a new array)
+// Toggle an allergen string in an array
 export function toggleAllergenInList(list, allergen) {
   const current = Array.isArray(list) ? list : [];
   return current.includes(allergen)
