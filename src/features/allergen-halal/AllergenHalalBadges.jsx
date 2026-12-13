@@ -1,10 +1,12 @@
+// Feature: Allergen and Halal Badges
+// Owner: 2410350
 import React from "react";
+import { getItemDietaryInfo } from "./AllergenHalal";
 
 export default function AllergenHalalBadges({ item }) {
   if (!item) return null;
 
-  const isHalal = item.halal !== undefined ? Boolean(item.halal) : true;
-  const allergens = Array.isArray(item.allergens) ? item.allergens : [];
+  const { isHalal, allergens } = getItemDietaryInfo(item);
 
   return (
     <div className="badge-group">
