@@ -1,0 +1,23 @@
+/* Feature: Ratings and reviews ·
+ Owner: 2410656 */
+ 
+.stars { display: inline-flex; gap: 2px; line-height: 1; }
+.star { color: #c9c5b8; background: none; border: 0; padding: 4px; cursor: default; font: inherit; }
+button.star { cursor: pointer; min-width: 44px; min-height: 44px; }
+.star.on { color: #e0a100; }
+.star:focus-visible { outline: 2px solid #006b5f; outline-offset: 2px; border-radius: 4px; }
+
+.rv-form, .rv-list { max-width: 40rem; }
+.rv-form textarea { width: 100%; box-sizing: border-box; padding: .6rem; font: inherit; border: 1px solid #b9b5a8; border-radius: 8px; }
+.rv-label { display: block; margin: .75rem 0 .25rem; font-size: .9rem; }
+.rv-row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: .5rem; }
+.rv-note { font-size: .85rem; opacity: .75; margin: .25rem 0; }
+
+.rv-btn { padding: .55rem 1rem; border: 0; border-radius: 8px; background: #006b5f; color: #fff; font: inherit; cursor: pointer; }
+.rv-ghost { background: transparent; color: inherit; border: 1px solid currentColor; margin-right: .5rem; }
+
+.rv-summary { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.rv-avg { font-size: 2.5rem; line-height: 1; }
+.rv-list ul { list-style: none; padding: 0; margin: 0; }
+.rv-item { padding: .9rem 0; border-top: 1px solid #d8d4c8; }
+.rv-item p { margin: .4rem 0 0; }

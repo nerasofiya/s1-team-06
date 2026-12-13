@@ -1,0 +1,33 @@
+/* owner 2415246 · feature Favourites */
+
+.fav-shop {
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.fav-shop:last-child { /* no line after the last shop */
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.fav-shop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.fav-shop-name {
+  margin: 0;
+  flex: 1;
+}
+
+/* overrides the global .btn { width: 100% } */
+.fav-btn-add-all {
+  width: 180px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  border-radius: 999px;
+}

@@ -6,19 +6,46 @@ import MenuSearch from "../components/MenuSearch.jsx";
 import MenuList from "../components/MenuList.jsx";
 import AllergenHalalFilter from "../features/allergen-halal/AllergenHalalFilter.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
+import { useAuth } from "../hooks/useAuth.js";
+import { useFavourites } from "../features/favourites/useFavourites.js";
+import ReviewList from "../features/ratings/ReviewList.jsx";
+import PromoBanner from "../features/promotions/promoBanner.jsx"; // ── feature Promotions · owner 2413546 ──
+import PromoManager from "../features/promotions/promoManager.jsx"; // ── feature Promotions · owner 2413546 ──
 
 function VendorPage() {
   const { id } = useParams();
+  const { user } = useAuth();
+  const { isFavourite, toggle } = useFavourites(user?.uid); // ── feature Favourites · owner 2415246 ──
+
   const [searchParams] = useSearchParams();
   const searchTerm = searchParams.get("q") || "";
   const [halalOnly, setHalalOnly] = useState(false);
   const [excludedAllergens, setExcludedAllergens] = useState([]);
 
   const { vendor, menu, loading, error } = useVendor(id);
-  const filteredMenu = useMemo(
-    () => filterMenuByName(menu, searchTerm),
-    [menu, searchTerm],
-  );
+
+  const filteredMenu = useMemo(() => {
+    const baseList = filterMenuByName(menu, searchTerm) || [];
+
+    return baseList.filter((item) => {
+      const isHalal = item.halal !== undefined ? Boolean(item.halal) : true;
+      if (halalOnly && !isHalal) {
+        return false;
+      }
+
+      if (excludedAllergens.length > 0 && Array.isArray(item.allergens)) {
+        const hasExcluded = item.allergens.some((allergen) =>
+          excludedAllergens.includes(allergen),
+        );
+        if (hasExcluded) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }, [menu, searchTerm, halalOnly, excludedAllergens]);
+
   const handleToggleAllergen = (allergen) => {
     setExcludedAllergens((prev) =>
       prev.includes(allergen)
@@ -48,6 +75,7 @@ function VendorPage() {
     ...item,
     vendorName: vendor.name,
     vendorOwnerUid: vendor.ownerUid ?? null,
+    isFavourite: isFavourite(vendor.id, item.id), // ── feature Favourites · owner 2415246 ──
   }));
 
   return (
@@ -59,6 +87,7 @@ function VendorPage() {
       <p className="muted">
         {vendor.location} · {vendor.openHours}
       </p>
+      <PromoBanner vendorId={vendor.id} vendorName={vendor.name} /> {/* ── feature Promotions · owner 2413546 ── */}
       <MenuSearch />
       <AllergenHalalFilter
         halalOnly={halalOnly}
@@ -67,12 +96,9 @@ function VendorPage() {
         onToggleAllergen={handleToggleAllergen}
         onReset={handleResetFilters}
       />
-
-      <MenuList
-        items={items}
-        halalOnly={halalOnly}
-        excludedAllergens={excludedAllergens}
-      />
+      <MenuList items={items} onToggleFavourite={toggle} />
+      <PromoManager vendor={vendor} /> {/* ── feature Promotions · owner 2413546 ── */}
+      <ReviewList vendorId={vendor.id} />
     </section>
   );
 }

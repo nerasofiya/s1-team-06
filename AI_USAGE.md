@@ -69,3 +69,35 @@ What I kept or changed:
 One thing the AI got wrong and how I fixed it:
 1. -
 2. The AI initially assumed the broken order item text (`$ {i.name}`) on the vendor dashboard was inside `DashboardPage.jsx`; I checked and located it in the `VendorOrders.jsx` instead, located the newline splitting `$` from `{i.name}`, and fixed the template literal on one line.
+
+<br>
+
+## 2415246 - feature Favourites
+- Tool(s): Qwen AI
+- What I asked: 
+  I asked to help me understand implementing the Favourites feature.
+- What AI gave: 
+  The AI guide me step by step with full explanations on how to implement the Favourites feature. However, there are incomplete codes, and the AI doesn't follow the group project rules.
+- What I changed: 
+  To follow the group project rules, I moved the feature files into `src/features/favourites/`, changed some codes, and added `useFavourites.js` hook. I added missing code such as when the items shown as "Sold out". I also updated `MenuItemCard.jsx` and `MenuList.jsx` to pass the heart button props.
+
+## 2410350 - feature Allergen & Halal
+- Tool(s): Gemini
+- What I asked for: Debugging runtime errors, building and restoring the allergen and halal filtering and badge components (AllergenHalalBadges, AllergenHalalFilter, MenuItemCard, and VendorPage), and verifying the feature worked properly before pushing to GitHub.
+- What I kept, changed or rejected, and why:
+Kept the halal and allergen filtering logic in VendorPage.jsx
+Rejected mixing filtering state into AllergenHalalBadges.jsx so display logic stays separated from menu filtering logic.
+- One thing the AI got wrong and how I fixed it:
+Filter code referencing halalOnly ended up inside AllergenHalalBadges.jsx, causing an Uncaught ReferenceError: halalOnly is not defined crash on render; I fixed it by removing the filter check from AllergenHalalBadges.jsx so it only reads item props and keeping all halalOnly and excludedAllergens filtering inside VendorPage.jsx.
+
+## 2410656 - ratings and reviews
+- Tool(s): Claude
+-What I asked for: Debugging errors, help build the ratings and reviews feature and help with firebase console rules. Help me understand how to start 
+- What I kept, changed or rejected, and why: changed file paths and mismatch names. kept the rate and reviews features
+- One thing the AI got wrong and how I fixed it: didnt show the reviews on the vendor page so i fixed it by building the feature in the dashboard page.
+
+## 2413546 - Feature Promotions
+- Tool(s): Google Gemini
+-What I asked for: Help build the promotion features and firestore rules. Help with the upgrading the layout,  debugging errors as well as guiding on the steps to create the features.
+- What I kept, changed or rejected, and why: kept the feature functions. I changed a bit of the layout and the mismatched file names. I also separated the files to match what it does so that it will look more organized.
+- One thing the AI got wrong and how I fixed it: for the promotion manager, it did not show the placeholders clearly like what is each textboxes meant for so I changed it so that it shows clearly and easier to understand. I also make the UI prettier for it. 
