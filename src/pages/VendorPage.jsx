@@ -8,6 +8,7 @@ import AllergenHalalFilter from "../features/allergen-halal/AllergenHalalFilter.
 import { Loading, ErrorMessage } from "../components/Status.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 import { useFavourites } from "../features/favourites/useFavourites.js";
+import ReviewList from "../features/ratings/ReviewList.jsx";
 
 function VendorPage() {
   const { id } = useParams();
@@ -93,6 +94,7 @@ function VendorPage() {
         onReset={handleResetFilters}
       />
       <MenuList items={items} onToggleFavourite={toggle} />
+      <ReviewList vendorId={vendor.id} />
     </section>
   );
 }

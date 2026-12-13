@@ -1,6 +1,9 @@
 import { Link } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
 import { useSubscription } from "../hooks/useSubscription.js";
+import ReviewList from "../features/ratings/ReviewList.jsx";
+import "../features/ratings/ratings.css";
+
 import {
   subscribeToMyVendor,
   subscribeToMenu,
@@ -40,6 +43,7 @@ function DashboardPage() {
       <OpeningSoldOutEditor vendor={vendor} menu={menu || []} />
       <VendorOrders ownerUid={user.uid} />
       <MenuManager vendorId={vendor.id} />
+      <ReviewList vendorId={vendor.id} />
     </section>
   );
 }

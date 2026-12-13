@@ -89,3 +89,9 @@ Kept the halal and allergen filtering logic in VendorPage.jsx
 Rejected mixing filtering state into AllergenHalalBadges.jsx so display logic stays separated from menu filtering logic.
 - One thing the AI got wrong and how I fixed it:
 Filter code referencing halalOnly ended up inside AllergenHalalBadges.jsx, causing an Uncaught ReferenceError: halalOnly is not defined crash on render; I fixed it by removing the filter check from AllergenHalalBadges.jsx so it only reads item props and keeping all halalOnly and excludedAllergens filtering inside VendorPage.jsx.
+
+## 2410656 - ratings and reviews
+- Tool(s): Claude
+-What I asked for: Debugging errors, help build the ratings and reviews feature and help with firebase console rules. Help me understand how to start 
+- What I kept, changed or rejected, and why: changed file paths and mismatch names. kept the rate and reviews features
+- One thing the AI got wrong and how I fixed it: didnt show the reviews on the vendor page so i fixed it by building the feature in the dashboard page.
