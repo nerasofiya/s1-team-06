@@ -1,3 +1,6 @@
+// owner 2415246 · feature Favourites (added the route for the Favourites page)
+// 
+
 import { BrowserRouter, Routes, Route } from "react-router";
 import { AuthProvider } from "./context/AuthProvider.jsx";
 import { CartProvider } from "./context/CartProvider.jsx";
@@ -12,6 +15,7 @@ import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import BecomeVendorPage from "./pages/BecomeVendorPage.jsx";
+import FavouritesPage from './features/favourites/FavouritesPage.jsx'
 import { lazy } from "react";
 
 const DashboardPage = lazy(() => import("./pages/DashboardPage.jsx"));
@@ -32,12 +36,15 @@ function App() {
                 <Route path="seed" element={<SeedPage />} />
               )}
               <Route path="register" element={<RegisterPage />} />
+              
               {/* Everything inside ProtectedRoute needs a signed-in user */}
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="favourites" element={<FavouritesPage />} />
                 <Route path="become-vendor" element={<BecomeVendorPage />} />
               </Route>
+              
               <Route element={<RoleRoute roles={["vendor"]} />}>
                 <Route path="dashboard" element={<DashboardPage />} />
               </Route>

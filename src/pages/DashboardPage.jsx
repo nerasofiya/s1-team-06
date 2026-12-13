@@ -1,9 +1,17 @@
 import { Link } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
 import { useSubscription } from "../hooks/useSubscription.js";
-import { subscribeToMyVendor, setVendorOpen } from "../services/vendors.js";
+import ReviewList from "../features/ratings/ReviewList.jsx";
+import "../features/ratings/ratings.css";
+
+import {
+  subscribeToMyVendor,
+  subscribeToMenu,
+  setVendorOpen,
+} from "../services/vendors.js";
 import VendorOrders from "../components/VendorOrders.jsx";
 import MenuManager from "../components/MenuManager.jsx";
+import OpeningSoldOutEditor from "../features/opening-soldout/OpeningSoldOutEditor.jsx";
 import { Loading } from "../components/Status.jsx";
 
 function DashboardPage() {
@@ -11,6 +19,8 @@ function DashboardPage() {
   const { data: vendor, loading } = useSubscription(subscribeToMyVendor, [
     user?.uid,
   ]);
+  const { data: menu } = useSubscription(subscribeToMenu, [vendor?.id]);
+
   if (loading) return <Loading />;
   if (!vendor)
     return (
@@ -18,6 +28,7 @@ function DashboardPage() {
         You do not own a shop yet. <Link to="/become-vendor">Apply</Link>.
       </p>
     );
+
   return (
     <section>
       <h2 className="section-title">{vendor.name} dashboard</h2>
@@ -29,8 +40,10 @@ function DashboardPage() {
         />{" "}
         Open now
       </label>
+      <OpeningSoldOutEditor vendor={vendor} menu={menu || []} />
       <VendorOrders ownerUid={user.uid} />
       <MenuManager vendorId={vendor.id} />
+      <ReviewList vendorId={vendor.id} />
     </section>
   );
 }

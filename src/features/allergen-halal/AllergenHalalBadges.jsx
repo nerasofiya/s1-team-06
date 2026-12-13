@@ -1,5 +1,5 @@
 // Feature: Allergen and Halal Badges
-// Owner: 2410350git add src/features/allergen-halal/
+// Owner: 2410350
 import React from "react";
 import { getItemDietaryInfo } from "./AllergenHalal";
 

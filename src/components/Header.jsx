@@ -1,3 +1,6 @@
+// owner 2415246 · feature Favourites (added the link for the Favourites page)
+// 
+
 import { NavLink, useNavigate } from "react-router";
 import { useCart } from "../hooks/useCart.js";
 import { useAuth } from "../hooks/useAuth.js";
@@ -28,6 +31,7 @@ function Header() {
         <NavLink to="/cart" className="cart">
           Cart <span className="badge">{count}</span>
         </NavLink>
+        <NavLink to="/favourites">Favourites</NavLink>
         {user ? (
           <>
             <span className="user-name">
