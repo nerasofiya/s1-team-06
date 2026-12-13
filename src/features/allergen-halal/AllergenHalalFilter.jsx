@@ -1,13 +1,9 @@
+// Feature: Allergen and Halal Filter
+// Owner: 2410350
 import React from "react";
+import { COMMON_ALLERGENS } from "./allergenHalal";
 
-export const COMMON_ALLERGENS = [
-  "Nuts",
-  "Dairy",
-  "Eggs",
-  "Gluten",
-  "Soy",
-  "Seafood",
-];
+export { COMMON_ALLERGENS };
 
 export default function AllergenHalalFilter({
   halalOnly,

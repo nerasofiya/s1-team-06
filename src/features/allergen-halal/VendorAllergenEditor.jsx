@@ -1,32 +1,30 @@
+// Feature: Vendor Allergen Editor
+// Owner: 2410350
 import { useEffect, useState } from "react";
-import { doc, updateDoc } from "firebase/firestore";
-import { db } from "../../firebase.js"; // adjust path if your firebase export lives elsewhere
-
-const COMMON_ALLERGENS = ["Nuts", "Dairy", "Eggs", "Gluten", "Soy", "Seafood"];
+import {
+  COMMON_ALLERGENS,
+  getItemDietaryInfo,
+  toggleAllergenInList,
+  updateMenuItemDietary,
+} from "./allergenHalal";
 
 function VendorAllergenEditor({ vendorId, item }) {
-  const [halal, setHalal] = useState(
-    item.halal !== undefined ? Boolean(item.halal) : true,
-  );
-  const [allergens, setAllergens] = useState(
-    Array.isArray(item.allergens) ? item.allergens : [],
-  );
+  const initialDietary = getItemDietaryInfo(item);
+  const [halal, setHalal] = useState(initialDietary.isHalal);
+  const [allergens, setAllergens] = useState(initialDietary.allergens);
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
   const [errMsg, setErrMsg] = useState("");
 
   useEffect(() => {
-    setHalal(item.halal !== undefined ? Boolean(item.halal) : true);
-    setAllergens(Array.isArray(item.allergens) ? item.allergens : []);
+    const updated = getItemDietaryInfo(item);
+    setHalal(updated.isHalal);
+    setAllergens(updated.allergens);
   }, [item.id, item.halal, item.allergens]);
 
   function toggleAllergen(allergen) {
     setSavedMsg("");
-    setAllergens((prev) =>
-      prev.includes(allergen)
-        ? prev.filter((a) => a !== allergen)
-        : [...prev, allergen],
-    );
+    setAllergens((prev) => toggleAllergenInList(prev, allergen));
   }
 
   async function handleSave(e) {
@@ -35,11 +33,7 @@ function VendorAllergenEditor({ vendorId, item }) {
     setErrMsg("");
     setSavedMsg("");
     try {
-      const itemRef = doc(db, "vendors", vendorId, "menu", item.id);
-      await updateDoc(itemRef, {
-        halal: Boolean(halal),
-        allergens,
-      });
+      await updateMenuItemDietary(vendorId, item.id, { halal, allergens });
       setSavedMsg("Saved");
     } catch (err) {
       setErrMsg(err.message || "Failed to update item");
