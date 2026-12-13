@@ -25,7 +25,6 @@ export function getItemDietaryInfo(item) {
   };
 }
 
-// Toggle an allergen string in an array
 export function toggleAllergenInList(list, allergen) {
   const current = Array.isArray(list) ? list : [];
   return current.includes(allergen)
