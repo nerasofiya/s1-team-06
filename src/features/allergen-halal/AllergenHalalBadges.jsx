@@ -1,12 +1,7 @@
-<<<<<<< Updated upstream
-//const isHalal = Boolean(item.halal);
-//const allergens = Array.isArray(item.allergens) ? item.allergens : [];
-=======
 // Feature: Allergen and Halal Badges
 // Owner: 2410350
->>>>>>> Stashed changes
 import React from "react";
-import { getItemDietaryInfo } from "./allergenHalal";
+import { getItemDietaryInfo } from "./AllergenHalal";
 
 export default function AllergenHalalBadges({ item }) {
   if (!item) return null;
