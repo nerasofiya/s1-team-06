@@ -11,6 +11,24 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/vendors/$(vendorId)).data.ownerUid;
     }
 
+    // ── Allergen & Halal helpers · owner 2410350 ──
+    function isVendorOwner(vendorId) {
+      return signedIn() && vendorOwner(vendorId) == request.auth.uid;
+    }
+
+    function validMenuDietaryFields(data) {
+      return (!('halal' in data) || data.halal is bool)
+        && (!('allergens' in data) || data.allergens is list);
+    }
+
+    function validMenuUpdate(vendorId) {
+      let dietaryChanged = request.resource.data.get('halal', null) != resource.data.get('halal', null)
+        || request.resource.data.get('allergens', null) != resource.data.get('allergens', null);
+
+      return validMenuDietaryFields(request.resource.data)
+        && (!dietaryChanged || isVendorOwner(vendorId) || isAdmin());
+    }
+
     match /users/{uid} {
       allow read: if isUser(uid) || isAdmin();
       allow create: if isUser(uid) && request.resource.data.role == 'student';
@@ -33,6 +51,11 @@ service cloud.firestore {
       match /menu/{itemId} {
         allow read: if true;
         allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+
+        // ── feature Allergen/Halal · owner 2410350 (vendor-only halal & allergens updates) ──
+        allow update: if isVendorOwner(vendorId)
+          && validMenuDietaryFields(request.resource.data)
+          && validMenuUpdate(vendorId);
       }
     }
 
