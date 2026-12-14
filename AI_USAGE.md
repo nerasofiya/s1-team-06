@@ -101,3 +101,9 @@ Filter code referencing halalOnly ended up inside AllergenHalalBadges.jsx, causi
 -What I asked for: Help build the promotion features and firestore rules. Help with the upgrading the layout,  debugging errors as well as guiding on the steps to create the features.
 - What I kept, changed or rejected, and why: kept the feature functions. I changed a bit of the layout and the mismatched file names. I also separated the files to match what it does so that it will look more organized.
 - One thing the AI got wrong and how I fixed it: for the promotion manager, it did not show the placeholders clearly like what is each textboxes meant for so I changed it so that it shows clearly and easier to understand. I also make the UI prettier for it. 
+
+## 2416464 - Feature Opening Hours & Sold Out
+- Tool(s): Google Gemini
+- What I asked for: How to update opening hours and sold-out status in Firestore, debugging a Vite import error in `DashboardPage.jsx`
+- What I kept, changed or rejected, and why: Kept the `updateDoc` syntax for saving hours and item availability, while I built the feature files in `src/features/opening-soldout/` (`openingSoldOut.js` and `OpeningSoldOutEditor.jsx`), connected the menu subscription in `DashboardPage.jsx`, adjusted the layout to match the dashboard, and tested the sold-out display myself. 
+- One thing the AI got wrong and how I fixed it: The AI wrote the import path with an extra hyphen (`../features/opening-sold-out/OpeningSoldOutEditor.jsx`) which caused a Vite import crash, so I checked my actual folder name in VS Code and fixed the import path myself.
