@@ -8,8 +8,8 @@
 | Irdina Aliyah | Sweet Treats | Favourites | shop-2415246, feature-favourites |src/feature/favourites |
 | Akalili Dahlia | Dahl's Japanese Ramen | Opening hours and Sold Out | shop-2416464, feature-opening-hours-sold-out | src/feature/opening-soldout |
 
-## Live
-s1-team-06.web.app
+## Live URL
+https://s1-team-06.web.app/
 
 # React + Vite
 
@@ -27,8 +27,3 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-
-
-## Live URL
-https://campuseats-2410350.web.app
-
