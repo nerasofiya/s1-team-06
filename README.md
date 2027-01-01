@@ -11,6 +11,16 @@
 ## Live URL
 https://s1-team-06.web.app/
 
+## Offline behaviour (v1.1)
+ 
+| What | Handled by | Strategy / behaviour | Owner |
+|---|---|---|---|
+| App shell (HTML, JS, CSS, icons) | Precache | Precache | Setup lead |
+| Page URLs (/shop/:id, /orders) | navigateFallback | index.html | Setup lead |
+| /__/auth/ (Google sign-in) | Denylist | Network only | Setup lead |
+| Menu photos | menu-images | CacheFirst | Setup lead |
+| Firestore data | Firestore cache | Cached reads, queued writes | Setup lead |
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
