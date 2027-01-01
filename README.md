@@ -15,11 +15,14 @@ https://s1-team-06.web.app/
  
 | What | Handled by | Strategy / behaviour | Owner |
 |---|---|---|---|
-| App shell (HTML, JS, CSS, icons) | Precache | Precache | Setup lead |
+| App shell (HTML, JS, CSS, icons) | Precache | Precache | Setup lead (2410350) |
 | Page URLs (/shop/:id, /orders) | navigateFallback | index.html | Setup lead |
 | /__/auth/ (Google sign-in) | Denylist | Network only | Setup lead |
 | Menu photos | menu-images | CacheFirst | Setup lead |
 | Firestore data | Firestore cache | Cached reads, queued writes | Setup lead |
+| Allergen & halal metadata | allergen-halal-meta | StaleWhileRevalidate | 2410350 |
+| Halal & allergen filter screen | Firestore cache | Saved copy, changes queued | 2410350 |
+
 
 # React + Vite
 
