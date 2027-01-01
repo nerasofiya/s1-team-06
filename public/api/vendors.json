@@ -108,7 +108,7 @@
         "name": "Miso Ramen",
         "price": 14.0,
         "category": "Ramen",
-        "available" : true,
+        "available": true,
         "keywords": ["miso", "ramen"]
       },
       {
