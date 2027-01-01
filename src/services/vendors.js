@@ -31,11 +31,27 @@ export function subscribeToVendor(vendorId, onData, onError) {
 }
 
 // Menus are a subcollection: vendors/{vendorId}/menu/{itemId}
-export function subscribeToMenu(vendorId, onData, onError) {
+// Menus are a subcollection: vendors/{vendorId}/menu/{itemId}
+export function subscribeToMenu(vendorId, onData, onError, onMeta) {
   return onSnapshot(
     collection(db, "vendors", vendorId, "menu"),
-    (snapshot) =>
-      onData(snapshot.docs.map((d) => ({ id: d.id, vendorId, ...d.data() }))),
+    { includeMetadataChanges: true },
+    (snapshot) => {
+      onData(
+        snapshot.docs.map((d) => ({
+          id: d.id,
+          vendorId,
+          ...d.data(),
+          pending: d.metadata.hasPendingWrites,
+        })),
+      );
+      onMeta?.({
+        fromCache: snapshot.metadata.fromCache,
+        hasPendingWrites: snapshot.docs.some(
+          (d) => d.metadata.hasPendingWrites,
+        ),
+      });
+    },
     onError,
   );
 }
