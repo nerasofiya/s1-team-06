@@ -57,7 +57,7 @@ export default function AllergenHalalFilter({
       </div>
 
       <div className="filter-allergens">
-        <span className="filter-label">Exclude allergens:</span>
+        <span className="filter-label">Exclude allergens :</span>
         <div className="filter-chips">
           {normalizedAllergens.map((item) => {
             const active = excludedAllergens.includes(item.id);
