@@ -49,6 +49,14 @@ export default defineConfig({
         // The FIRST route that matches wins, so member routes come first.
         runtimeCaching: [
           // ── Feature: allergen-halal · owner 2410350 ──
+          {
+            urlPattern: ({ url }) =>
+              url.pathname === "/data/allergen-halal.json",
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "allergen-halal-data",
+            },
+          },
 
           // ── Feature: <feature> · owner <matric> ──
 

@@ -12,20 +12,34 @@ import ReviewList from "../features/ratings/ReviewList.jsx";
 import PromoBanner from "../features/promotions/promoBanner.jsx"; // ── feature Promotions · owner 2413546 ──
 import PromoManager from "../features/promotions/promoManager.jsx"; // ── feature Promotions · owner 2413546 ──
 
+function normalizeKey(value) {
+  return String(value ?? "")
+    .trim()
+    .toLowerCase();
+}
+
 function VendorPage() {
   const { id } = useParams();
   const { user } = useAuth();
   const { isFavourite, toggle } = useFavourites(user?.uid); // ── feature Favourites · owner 2415246 ──
 
-  const [searchParams] = useSearchParams();
+  const [searchParams] = useSearchParams(); //- feture Halal Allergen Filter · owner 2410350
   const searchTerm = searchParams.get("q") || "";
   const [halalOnly, setHalalOnly] = useState(false);
   const [excludedAllergens, setExcludedAllergens] = useState([]);
 
-  const { vendor, menu, loading, error } = useVendor(id);
+  const {
+    vendor,
+    menu,
+    loading,
+    error,
+    fromCache = false,
+    hasPendingWrites = false,
+  } = useVendor(id);
 
   const filteredMenu = useMemo(() => {
     const baseList = filterMenuByName(menu, searchTerm) || [];
+    const excludedSet = new Set(excludedAllergens.map(normalizeKey));
 
     return baseList.filter((item) => {
       const isHalal = item.halal !== undefined ? Boolean(item.halal) : true;
@@ -33,9 +47,9 @@ function VendorPage() {
         return false;
       }
 
-      if (excludedAllergens.length > 0 && Array.isArray(item.allergens)) {
+      if (excludedSet.size > 0 && Array.isArray(item.allergens)) {
         const hasExcluded = item.allergens.some((allergen) =>
-          excludedAllergens.includes(allergen),
+          excludedSet.has(normalizeKey(allergen)),
         );
         if (hasExcluded) {
           return false;
@@ -47,11 +61,13 @@ function VendorPage() {
   }, [menu, searchTerm, halalOnly, excludedAllergens]);
 
   const handleToggleAllergen = (allergen) => {
-    setExcludedAllergens((prev) =>
-      prev.includes(allergen)
-        ? prev.filter((item) => item !== allergen)
-        : [...prev, allergen],
-    );
+    const normalized = normalizeKey(allergen);
+    setExcludedAllergens((prev) => {
+      const prevNormalized = prev.map(normalizeKey);
+      return prevNormalized.includes(normalized)
+        ? prev.filter((item) => normalizeKey(item) !== normalized)
+        : [...prev, allergen];
+    });
   };
 
   const handleResetFilters = () => {
@@ -87,7 +103,8 @@ function VendorPage() {
       <p className="muted">
         {vendor.location} · {vendor.openHours}
       </p>
-      <PromoBanner vendorId={vendor.id} vendorName={vendor.name} /> {/* ── feature Promotions · owner 2413546 ── */}
+      <PromoBanner vendorId={vendor.id} vendorName={vendor.name} />{" "}
+      {/* ── feature Promotions · owner 2413546 ── */}
       <MenuSearch />
       <AllergenHalalFilter
         halalOnly={halalOnly}
@@ -95,9 +112,12 @@ function VendorPage() {
         excludedAllergens={excludedAllergens}
         onToggleAllergen={handleToggleAllergen}
         onReset={handleResetFilters}
+        fromCache={fromCache}
+        hasPendingWrites={hasPendingWrites}
       />
       <MenuList items={items} onToggleFavourite={toggle} />
-      <PromoManager vendor={vendor} /> {/* ── feature Promotions · owner 2413546 ── */}
+      <PromoManager vendor={vendor} />{" "}
+      {/* ── feature Promotions · owner 2413546 ── */}
       <ReviewList vendorId={vendor.id} />
     </section>
   );
